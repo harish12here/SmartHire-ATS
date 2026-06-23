@@ -1,0 +1,38 @@
+<%!
+import re
+
+def colons(s):
+    return re.sub(r'[_: ]+', '_', s.lower())
+
+def module_names(imports):
+    """Yield all the modules in a list of import statements."""
+    for import_ in imports:
+        m = re.match(r'^(?:from|import)\s+([a-zA-Z0-9_.]+)', import_)
+        if m:
+            yield m.group(1)
+%>"""${message}
+
+Revision ID: ${up_revision}
+Revises: ${down_revision | comma,n}
+Create Date: ${create_date}
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+${imports if imports else ""}
+
+# revision identifiers, used by Alembic.
+revision: str = ${repr(up_revision)}
+down_revision: Union[str, None] = ${repr(down_revision)}
+branch_labels: Union[str, Sequence[str], None] = ${repr(branch_labels)}
+depends_on: Union[str, Sequence[str], None] = ${repr(depends_on)}
+
+
+def upgrade() -> None:
+    ${upgrades if upgrades else "pass"}
+
+
+def downgrade() -> None:
+    ${downgrades if downgrades else "pass"}

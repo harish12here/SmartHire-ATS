@@ -1,0 +1,50 @@
+# SmartHire ATS - Backend Dependencies
+# Python 3.12+
+
+# Core Framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# Database
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+asyncpg==0.30.0
+alembic==1.14.0
+
+# Authentication & Security
+passlib[bcrypt]==1.7.4
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.1
+cryptography==43.0.3
+
+# Pydantic & Validation
+pydantic==2.10.3
+pydantic-settings==2.6.1
+email-validator==2.2.0
+
+# Environment
+python-dotenv==1.0.1
+
+# File Uploads
+python-multipart==0.0.12
+aiofiles==24.1.0
+
+# HTTP Client (for internal calls / notifications)
+httpx==0.28.1
+
+# Utilities
+python-dateutil==2.9.0
+pytz==2024.2
+
+# Logging
+loguru==0.7.2
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1
+
+# Development
+black==24.10.0
+isort==5.13.2
+flake8==7.1.1
